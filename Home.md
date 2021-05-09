@@ -26,13 +26,28 @@ b =
 ```
 注意，混编必须是m函数function的形式才能被调用。上述函数简单测试一下，没有问题（复杂的函数一定要多测试，否则后续调试非常困难）。继续下一步。
 ### 第二步：在Matlab中使用deploytool建立混编项目
-首先在matlab命令行中输入deploytool，选择Library compiler，进入COMPILER界面，在TYPE类型里选择 .NET Assembly，在EXPORTED FUNCTIONS里，点击“+”，选择要编译的function函数。后面其他的配置不需要更改，若想对生成的dll文件里的类名进行修改，可以将默认的Class1修改。在这里，我修改成MatHpf。然后点击右上角的Package，保存并等待。编译成功后会出现一个函数名的文件夹，文件夹里有三个文件，其中for_testing里有生成的dll，可供c#调用。
+首先在matlab命令行中输入deploytool
+![](https://raw.githubusercontent.com/tl11bi/C-andMatlab/main/imgs/1.JPG)
+
+选择Library compiler，进入COMPILER界面，在TYPE类型里选择 .NET Assembly，在EXPORTED FUNCTIONS里，点击“+”，选择要编译的function函数。
+
+![](https://raw.githubusercontent.com/tl11bi/C-andMatlab/main/imgs/2.JPG)
+
+后面其他的配置不需要更改，若想对生成的dll文件里的类名进行修改，可以将默认的Class1修改。点击右上角的Package，保存并等待。
+![](https://raw.githubusercontent.com/tl11bi/C-andMatlab/main/imgs/3.JPG)
+
+编译成功后会出现一个函数名的文件夹，文件夹里有三个文件，其中for_testing里有生成的dll，可供c#调用。
+![](https://raw.githubusercontent.com/tl11bi/C-andMatlab/main/imgs/4.JPG)
+
+
 
 ### 第三步：C#中添加matlab的dll引用
 
-打开VS2015创建一个窗体的应用程序，主要需要完成的是DLL的引用添加，将matlab工程(matPrj)src文件夹下的FFTDemo.dll
+打开VS2015创建一个窗体的应用程序，主要需要完成的是DLL的引用添加，将matlab工程(matPrj)src文件夹下的myfunc.dll
+![](https://raw.githubusercontent.com/tl11bi/C-andMatlab/main/imgs/5.JPG)
 
-和D:\ProgramFiles\MATLAB\R2013a\toolbox\dotnetbuilder\bin\win64\v2.0(前边为matlab的安装路径)文件夹下的MWArray.dll添加到项目引用中去，如图5所示。其中MWArray主要的作用是做将MATLAB与C#中的数据进行转换交接。主要的原因是，MATLAB本身来说是一种比较松散的语言，在整个算法编程过程中并没有定义出来类似于C#中的多种数据类型，如double，float或者int等数据类型，所以在混个编程数据交接过程中需要有一个dll进行数据类型的转换的。
+和D:\ProgramFiles\MATLAB\R2013a\toolbox\dotnetbuilder\bin\win64\v2.0(前边为matlab的安装路径)文件夹下的MWArray.dll添加到项目引用中去，其中MWArray主要的作用是做将MATLAB与C#中的数据进行转换交接。主要的原因是，MATLAB本身来说是一种比较松散的语言，在整个算法编程过程中并没有定义出来类似于C#中的多种数据类型，如double，float或者int等数据类型，所以在混个编程数据交接过程中需要有一个dll进行数据类型的转换的。
+![](https://raw.githubusercontent.com/tl11bi/C-andMatlab/main/imgs/6.JPG)
 
 >myfunc Assembly Description
 
@@ -99,6 +114,7 @@ public Program()
 }
 ```
 ###第四步： Issues when running the program and how to fix it.
+![](https://raw.githubusercontent.com/tl11bi/C-andMatlab/main/imgs/7.JPG)
 
 我在运行上述程序时，第一句将myfunc类实例化报错
 
