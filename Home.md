@@ -98,6 +98,16 @@ public Program()
     Console.ReadLine();
 }
 ```
+###第四步： Issues when running the program and how to fix it.
 
+我在运行上述程序时，第一句将myfunc类实例化报错
 
+但是单看这语句是没有任何问题的
 
+>    myfunc.Class1 mt = new myfunc.Class1();
+
+查阅了关于错误的信息，但是解决的都基本是换了一个matlab版本才解决的，偶然看见说HRESULT:0x8007000B的错误和编译平台有些关系，就开始着手试试是不是因为我这平台的问题导致的，果然，换了编译的平台就好了。
+
+具体解决：
+1. 右键项目名称—>属性—>生成 
+2. 目标平台选择x64（因为我的matlab2013a是64位的）
