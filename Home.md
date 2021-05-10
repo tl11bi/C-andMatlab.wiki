@@ -1,12 +1,12 @@
 Welcome to the C-andMatlab wiki!
 # C# and MATLAB Mix Programming
-## 需求描述：
+## Need：
 There are many math functions in HistorySpace program, this is a mini project of keeping track how to intergrade or convert some math function from Matlab to C#.
 ## keywords：
 MATLAB,C#, DSP
-软件版本：MATLAB 2020b(64bits)，Visual Studio 2019(64 bits)，.NET 4.?
-## 应用详述：
-### Step 1：编写M函数，并测试可以使用：   
+Software version：MATLAB 2020b(64bits)，Visual Studio 2019(64 bits)，.NET 4.?
+## Application：
+### Step 1：Matlab function testing：   
 做一个简单的MATLAB算法的封装，只先将MATLAB的myRand.m进行封装。首先在MATLAB中创建一个myRand.m的文件，源码如下:
 ```
 %this function pass in a, b as integer, and c as a string
@@ -25,7 +25,7 @@ b =
     'Hello world'
 ```
 注意，混编必须是m函数function的形式才能被调用。上述函数简单测试一下，没有问题（复杂的函数一定要多测试，否则后续调试非常困难）。继续下一步。
-### 第二步：在Matlab中使用deploytool建立混编项目
+### Step 2：Setup the mixture project using deploytool
 首先在matlab命令行中输入deploytool
 ![](https://raw.githubusercontent.com/tl11bi/C-andMatlab/main/imgs/1.JPG)
 
@@ -41,7 +41,7 @@ b =
 
 
 
-### 第三步：C#中添加matlab的dll引用
+### Step 3：Adding dll to C#
 
 打开VS2015创建一个窗体的应用程序，主要需要完成的是DLL的引用添加，将matlab工程(matPrj)src文件夹下的myfunc.dll
 ![](https://raw.githubusercontent.com/tl11bi/C-andMatlab/main/imgs/5.JPG)
